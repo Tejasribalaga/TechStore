@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Premium Electronics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>TechStore</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="#" class="nav-link" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</a>
+                <a href="#" class="nav-link" onclick="showCheckout()">Checkout</a>
+                <a href="#" class="nav-link" onclick="showFeedback()">Feedback</a>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobile-nav">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#products" class="mobile-nav-link">Products</a>
+        <a href="#" class="mobile-nav-link" onclick="toggleCart()">Cart</a>
+        <a href="#" class="mobile-nav-link" onclick="showCheckout()">Checkout</a>
+        <a href="#" class="mobile-nav-link" onclick="showFeedback()">Feedback</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Premium Electronics at Your Fingertips</h2>
+                <p>Discover the latest technology with unbeatable prices and quality</p>
+                <button class="cta-btn" onclick="scrollToProducts()">Shop Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured">
+  <div class="container">
+    <h2>Featured Products</h2>
+    <div class="featured-grid" id="featured-products">
+      <div class="product-card">
+        <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-deeppurple?wid=940&hei=1112&fmt=png-alpha&.v=1663703840278" alt="iPhone 14 Pro">
+        <h3>iPhone 14 Pro</h3>
+        <p>128GB, A16 Bionic Chip</p>
+        <p class="price">$999</p>
+        <button class="btn-primary">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://i.postimg.cc/kXdBRsjR/XPS-15-left-angle-open.jpg" alt="Dell XPS 15">
+        <h3>Dell XPS 15</h3>
+        <p>Intel i7, 16GB RAM</p>
+        <p class="price">$1499</p>
+        <button class="btn-primary">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://i.postimg.cc/ryHDyc4j/OIP.jpg" alt="Sony WH-1000XM5">
+        <h3>Sony WH-1000XM5</h3>
+        <p>Noise Cancelling Wireless</p>
+        <p class="price">$399</p>
+        <button class="btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2>All Products</h2>
+            
+            <!-- Filters and Search -->
+            <div class="filters-container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search products..." onkeyup="filterProducts()">
+                </div>
+                
+                <div class="filters">
+                    <select id="category-filter" onchange="filterProducts()">
+                        <option value="">All Categories</option>
+                        <option value="smartphones">Smartphones</option>
+                        <option value="laptops">Laptops</option>
+                        <option value="headphones">Headphones</option>
+                        <option value="cameras">Cameras</option>
+                    </select>
+                    
+                    <select id="price-filter" onchange="filterProducts()">
+                        <option value="">All Prices</option>
+                        <option value="0-500">$0 - $500</option>
+                        <option value="500-1000">$500 - $1000</option>
+                        <option value="1000-2000">$1000 - $2000</option>
+                        <option value="2000+">$2000+</option>
+                    </select>
+                    
+                    <select id="sort-filter" onchange="sortProducts()">
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+      <div class="product-card" data-category="smartphones" data-price="999" data-rating="5">
+        <img src="https://i.postimg.cc/CKw1rKyh/Samsung-Galaxy-S23-back-green-colorway-in-hand-1536w-864h.jpg" alt="Samsung Galaxy S23">
+        <h3>Samsung Galaxy S23</h3>
+        <p>256GB, Snapdragon 8 Gen 2</p>
+        <p class="price">$999</p>
+        <button class="btn-primary">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="laptops" data-price="1299" data-rating="4">
+        <img src="https://i.postimg.cc/HW8yyVdR/lap.webp" alt="Asus ROG Laptop">
+        <h3>Asus ROG Strix</h3>
+        <p>RTX 4070, 32GB RAM</p>
+        <p class="price">$1299</p>
+        <button class="btn-primary">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="headphones" data-price="249" data-rating="5">
+        <img src="https://i.postimg.cc/sXX2y0Db/air.jpg" alt="AirPods Pro 2">
+        <h3>AirPods Pro 2</h3>
+        <p>Active Noise Cancelling</p>
+        <p class="price">$249</p>
+        <button class="btn-primary">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="cameras" data-price="1999" data-rating="5">
+        <img src="https://i.postimg.cc/2j1470FH/cannon.webp" alt="Canon EOS R6">
+        <h3>Canon EOS R6</h3>
+        <p>Full-Frame Mirrorless Camera</p>
+        <p class="price">$1999</p>
+        <button class="btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <span class="close" onclick="toggleCart()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items">
+                    <!-- Cart items will be populated by JavaScript -->
+                </div>
+                <div class="cart-total">
+                    <strong>Total: $<span id="cart-total">0.00</span></strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+                <button class="btn-primary" onclick="showCheckout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeProductModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="product-details">
+                <!-- Product details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <span class="close" onclick="closeCheckout()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="checkout-form" onsubmit="processCheckout(event)">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP Code</label>
+                            <input type="text" id="zip" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+                    <div class="checkout-total">
+                        <strong>Total: $<span id="checkout-total">0.00</span></strong>
+                    </div>
+                    <button type="submit" class="btn-primary">Complete Purchase</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Customer Feedback</h3>
+                <span class="close" onclick="closeFeedback()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="feedback-form" onsubmit="submitFeedback(event)">
+                    <div class="form-group">
+                        <label for="customer-name">Your Name</label>
+                        <input type="text" id="customer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rating">Rating</label>
+                        <div class="rating-input">
+                            <input type="radio" name="rating" value="5" id="star5">
+                            <label for="star5">⭐⭐⭐⭐⭐</label>
+                            <input type="radio" name="rating" value="4" id="star4">
+                            <label for="star4">⭐⭐⭐⭐</label>
+                            <input type="radio" name="rating" value="3" id="star3">
+                            <label for="star3">⭐⭐⭐</label>
+                            <input type="radio" name="rating" value="2" id="star2">
+                            <label for="star2">⭐⭐</label>
+                            <input type="radio" name="rating" value="1" id="star1">
+                            <label for="star1">⭐</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="comment">Comment</label>
+                        <textarea id="comment" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Feedback</button>
+                </form>
+                
+                <div class="feedback-list">
+                    <h4>Customer Reviews</h4>
+                    <div id="feedback-items">
+                        <!-- Feedback items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
